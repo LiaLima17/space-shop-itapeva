@@ -27,7 +27,7 @@ export default function TemasCarousel() {
 
   return (
     <section className="section" id="temas">
-      <SectionHeading eyebrow="Coleções" titulo="Carrossel de temas" texto="Cada universo muda a cor da cena. O restante da página continua clean, com o tema como acento." />
+      <SectionHeading eyebrow="Coleções" titulo="Carrossel de temas" texto="Cada universo toma conta da cena: a cor muda forte conforme o tema, do rosa fofo ao laranja ninja." />
       <div className="theme-pills" role="tablist" aria-label="Temas">
         {temas.map((t, i) => (
           <button key={t.id} type="button" role="tab" aria-selected={i === index} className={i === index ? "active" : ""} onClick={() => go(i)}>
@@ -37,7 +37,7 @@ export default function TemasCarousel() {
         ))}
       </div>
       <article
-        className="theme-panel"
+        className={`theme-panel ${["kitty","kuromi","cinna","pompom"].includes(tema.id) ? "theme-claro" : "theme-escuro"}`}
         style={{ background: tema.cor, color: tema.texto }}
         onMouseEnter={() => setPausado(true)}
         onMouseLeave={() => setPausado(false)}
@@ -48,13 +48,13 @@ export default function TemasCarousel() {
           <p>{tema.descricao}</p>
           <ul>{tema.produtos.map((p) => <li key={p}>{p}</li>)}</ul>
           <a className="btn" style={{ background: tema.texto, color: tema.cor }} href={whatsappUrl(`Oi! Quero ver produtos do tema ${tema.nome}.`)} target="_blank" rel="noreferrer">
-            Ver no WhatsApp
+            Ver ofertas do tema
           </a>
         </div>
         <div className="theme-icons" aria-hidden="true">
           {tema.icones.length
             ? tema.icones.map((src) => /* eslint-disable-next-line @next/next/no-img-element */ <img key={src} src={src} alt="" />)
-            : <span className="theme-symbol">✦</span>}
+            : <span className="theme-symbol">{ {pompom:"★",naruto:"◎",onepiece:"⚓",dragonball:"◉",space:"✦"}[tema.id] || "✦" }</span>}
         </div>
       </article>
       <div className="carousel-controls">
