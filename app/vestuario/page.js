@@ -1,3 +1,5 @@
-import Vestuario from "@/components/vestuario/Vestuario";
-export const metadata = { title: "Vestuário — Space Shop Itapeva" };
-export default function Page() { return <Vestuario />; }
+import { redirect } from "next/navigation";
+
+export default function RedirectPage() {
+  redirect("/");
+}

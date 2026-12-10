@@ -1,16 +1,1 @@
-{
-  "dependencies": {
-    "next": "^15.3.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "name": "space-shop-itapeva",
-  "private": true,
-  "scripts": {
-    "build": "node scripts/extract-assets.mjs && next build",
-    "dev": "next dev",
-    "lint": "next lint",
-    "start": "next start"
-  },
-  "version": "0.1.0"
-}
+{"dependencies":{"next":"^15.3.0","react":"^19.0.0","react-dom":"^19.0.0"},"name":"space-shop-itapeva","private":true,"scripts":{"build":"node scripts/extract-assets.mjs && next build","dev":"next dev","lint":"next lint","start":"next start"},"version":"0.1.0"}

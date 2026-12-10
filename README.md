@@ -1,43 +1,50 @@
-# Space Shop Itapeva — prévia de site
+# Space Shop Itapeva — site v2 (prévia)
 
-Projeto de prévia/vitrine para a Space Shop Itapeva (games, geek, celulares, acessórios, presentes e autorizada Piticas).
+Site conceito em **Next.js 15.3 + React 19** (JavaScript, `app/` router), página única,
+fiel à prévia aprovada pela Li. **Sem carrinho de compras**: vitrine + WhatsApp.
 
-## Dados da loja
-- Endereço: Rua Mario Prandini, 372, Centro, Itapeva/SP
-- WhatsApp: (15) 99683-5656
-- Instagram: @spaceshop.itapeva
-- Horário público: seg–sex 9h–18h; sáb 9h–13h
-
-## Direção visual
-- Geek voltado ao espaço, sem gradiente genérico de IA
-- Fundo escuro com marcas d'água repetidas
-- Transições de folha rasgada entre seções/temas
-- Carrossel de ofertas e carrossel de temas/coleções
-- Fundo muda conforme slide, rolagem e clique nos tópicos
-- Easter eggs escondidos
-
-## Estrutura
-- `assets/logo/` — logo real da loja (PNG/SVG, fundo transparente se possível)
-- `assets/icons/` — ícones reais
-- `assets/products/fake/` — produtos fake/exemplares para a prévia
-- `assets/themes/` — imagens por tema/coleção
-- `assets/refs/` — referências visuais enviadas pela Li
-- `data/products.example.json` — modelo de cadastro de produtos
-- `docs/checklist.md` — o que falta enviar/decidir
-
-## Observação
-Produtos, preços e disponibilidade da prévia são exemplares até a loja confirmar o catálogo real.
-
-## Versão Next.js (JavaScript)
-
-Projeto organizado como o `7rex-team`: rotas em `app/`, componentes por seção em
-`components/` e conteúdo/dados em `lib/`. Visual clean e sério, com identidade
-geek/espacial, marcas d'água leves e cores de tema como acento.
+## Rodar
 
 ```bash
 npm install
-npm run dev
-npm run build
+npm run build   # extrai os assets embutidos e compila
+npm start       # ou: npm run dev
 ```
 
-Rotas: `/`, `/temas`, `/ofertas`, `/vitrine`, `/vestuario`, `/consertos`, `/contato`.
+## Estrutura
+
+- `app/` — `layout.js`, `page.js` (página única), `globals.css` e 6 redirects
+  (`consertos`, `contato`, `ofertas`, `temas`, `vestuario`, `vitrine` → `/`).
+- `components/space/` — um componente por seção: `Starfield`, `PromoBar`,
+  `Header`, `Hero`, `Collections`, `Vitrine`, `Categories`, `OrdersAssist`,
+  `Reviews`, `Faq`, `Footer`, `FloatingWhatsApp`.
+- `lib/data.js` — todos os dados da loja e as mensagens de WhatsApp.
+- `scripts/` — `extract-assets.mjs` (lê os dois manifests e extrai os arquivos
+  em build) e `assets-v2.json` (astronauta em base64).
+
+## Assets
+
+- **Logo real** (`/logo/logo.png`): vem do manifest existente do repo,
+  `scripts/assets-manifest.json` (512×512, círculo preto SPACE SHOP). O
+  `extract-assets.mjs` a extrai em build; sem o manifest, o build avisa e
+  segue, mas a logo fica ausente.
+- **Astronauta** (`/images/astronauta.png`): extraído em build de
+  `scripts/assets-v2.json`.
+- **Fotos dos produtos e da Terra**: URLs externas verificadas, listadas em
+  `assets-urls.md`. O site usa `<img>` simples (nunca `next/image`), então se
+  uma imagem remota falhar o card continua mostrando o texto.
+
+## Fontes
+
+Google Fonts via `@import` no `globals.css` (Sora + IBM Plex Mono), com
+fallbacks de sistema. Nada de `next/font/google` (quebra build sem internet).
+
+## Paleta
+
+Fundo azul-marinho espacial profundo, acento roxo, preço em azul luminoso,
+botões de WhatsApp verdes. **Zero laranja** em qualquer lugar.
+
+## Aviso de prévia
+
+Produtos, preços, campanha e avaliações são exemplos e devem ser confirmados
+no WhatsApp da loja: (15) 99683-5656.
