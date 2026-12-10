@@ -13,6 +13,9 @@ export default function Starfield() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // No celular o fundo de estrelas some (CSS) — nem liga o loop
+    // de animação nem os listeners de mouse/scroll. Só no PC.
+    if (window.matchMedia("(max-width: 680px)").matches) return;
     const ctx = canvas.getContext("2d");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

@@ -233,12 +233,18 @@ section { position: relative; z-index: 1; scroll-margin-top: 90px; }
   color: var(--muted);
   text-transform: uppercase;
 }
+/* Cartão "Visite a loja": só existe no celular (ver media query
+   de 680px). No PC o endereço/horários já estão no hero e no rodapé. */
+.hero-visita { display: none; }
 
 /* órbita */
 .orbit-stage { perspective: 900px; display: flex; justify-content: center; }
+/* O wrap segura órbita + logo: ele só translada (parallax/scroll),
+   nunca gira — por isso a logo pode ficar dentro dele e continuar reta. */
+.orbit-wrap { position: relative; width: min(430px, 88vw); }
 .orbit-tilt {
   position: relative;
-  width: min(430px, 88vw);
+  width: 100%;
   aspect-ratio: 1;
   transform-style: preserve-3d;
   will-change: transform;
@@ -268,6 +274,11 @@ section { position: relative; z-index: 1; scroll-margin-top: 90px; }
 .orbit-spin .orbit-planet.p1 { width: 16px; height: 16px; background: var(--blue); top: -8px; left: calc(50% - 8px); }
 .orbit-spin .orbit-planet.p2 { width: 11px; height: 11px; background: var(--violet-soft); top: calc(50% - 5px); right: -5px; box-shadow: 0 0 12px rgba(167, 139, 250, 0.8); }
 .orbit-spin .orbit-planet.p3 { width: 13px; height: 13px; background: var(--gold); bottom: -6px; left: calc(50% - 6px); box-shadow: 0 0 12px rgba(255, 217, 138, 0.8); }
+/* A logo NUNCA gira: fica fora do .orbit-tilt (que inclina com o
+   mouse) e a animação dela é só flutuação vertical, sem rotate.
+   Vale para a logo da órbita e para as do header/rodapé. */
+.orbit-logo,
+.brand img { transform: none; }
 .orbit-logo {
   position: absolute;
   width: 74px;
@@ -278,6 +289,10 @@ section { position: relative; z-index: 1; scroll-margin-top: 90px; }
   object-fit: cover;
   box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.5), 0 0 26px rgba(139, 92, 246, 0.55);
   animation: float-slow 5s ease-in-out infinite;
+}
+/* Sem tilt em telas de toque: o JS já não inclina, o CSS garante. */
+@media (hover: none), (pointer: coarse) {
+  .orbit-tilt { transform: none !important; }
 }
 .orbit-tag {
   position: absolute;
@@ -681,24 +696,128 @@ section { position: relative; z-index: 1; scroll-margin-top: 90px; }
   .vitrine-slide .slide-img { height: 200px; }
 }
 
-@media (max-width: 640px) {
-  .site-header .container { gap: 0.7rem; }
-  .main-nav { order: 3; width: 100%; margin-left: 0; }
-  .main-nav a { padding: 0.4rem 0.6rem; font-size: 0.85rem; }
-  .header-whats { margin-left: auto; }
-  .hero { padding: 3rem 0 2.5rem; }
-  .astronaut-hero { width: 130px; right: 0; bottom: -16px; }
-  .orbit-tag.t1 { left: 0; }
-  .orbit-tag.t2 { left: 0; }
-  .colecao-card { flex-basis: 100%; min-height: 190px; }
-  .grade-produtos { grid-template-columns: 1fr; }
-  .grade-categorias { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; }
+/* ---------- celular: leve, limpo e direto (o PC acima fica intacto) ----------
+   No celular some tudo que é enfeite pesado e o essencial fica na ordem:
+   hero direto -> Visite a loja -> o que vende -> ofertas -> encomendas/
+   assistência -> FAQ -> rodapé. Nada de PC espremido. */
+@media (max-width: 680px) {
+  /* --- enfeites pesados somem --- */
+  .hero-watermark,      /* marca d'água gigante SPACE SHOP */
+  .orbit-stage,         /* órbita + Terra + planetas + tags + astronauta grande */
+  .astronaut-mini,      /* astronauta sobre o carrossel da vitrine */
+  .starfield,           /* canvas de estrelas + brilho do cursor */
+  .cursor-glow,
+  .hero-hint,           /* "Mova o mouse · a órbita reage" não faz sentido no toque */
+  .avaliacoes { display: none !important; } /* textos de exemplo; a nota 5,0 continua no hero */
+
+  /* --- header compacto --- */
+  .site-header .container { gap: 0.6rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  .brand { font-size: 0.9rem; }
+  .brand img { width: 40px; height: 40px; }
+  /* O botão de WhatsApp do header some: o flutuante (só ícone) já
+     está sempre visível no celular — sem duplicar CTA. */
+  .header-whats { display: none; }
+  .main-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.15rem;
+  }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav a { flex: 0 0 auto; padding: 0.55rem 0.7rem; font-size: 0.88rem; }
+  .promo-bar { font-size: 0.75rem; line-height: 1.5; padding: 0.5rem 0.8rem; }
+
+  /* --- hero direto --- */
+  .hero { padding: 2.2rem 0 2rem; }
+  .hero h1 { font-size: 1.85rem; line-height: 1.12; margin: 0.6rem 0 0.8rem; }
+  .hero p.lead { font-size: 1rem; margin-bottom: 1.2rem; }
+  .hero-actions { gap: 0.7rem; }
+  .hero-actions .btn { flex: 1 1 100%; min-height: 52px; font-size: 1rem; }
+  .hero-visita {
+    display: block;
+    margin-top: 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+  }
+  .hero-visita h2 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+  .hero-visita p { margin: 0.15rem 0; color: var(--muted); font-size: 0.93rem; }
+  .hero-visita p strong { color: var(--text); font-weight: 600; }
+  .hero-visita-botoes { display: flex; gap: 0.6rem; margin-top: 0.9rem; flex-wrap: wrap; }
+  .hero-visita-botoes .btn { flex: 1 1 auto; min-height: 48px; padding: 0.8rem 1rem; font-size: 0.95rem; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1rem;
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+  }
+
+  /* --- seções: menos respiro, títulos legíveis --- */
+  .colecoes, .vitrine, .categorias, .dupla, .faq { padding: 2.2rem 0; }
+  .section-head { margin-bottom: 1.5rem; }
+  .section-head h2 { font-size: 1.55rem; }
+  .section-head p { font-size: 0.95rem; }
+
+  /* --- coleções: 1 card por vez, swipe com o dedo --- */
+  .colecao-card { flex-basis: 100%; min-height: 170px; padding: 1.3rem; }
+  .colecao-card h3 { font-size: 1.2rem; }
   .carousel-btn { display: none; }
+  .carousel-dots { gap: 0.7rem; margin-top: 0.8rem; }
+  .carousel-dots button { width: 12px; height: 12px; }
+
+  /* --- vitrine: sem o espaço do astronauta, slide enxuto --- */
+  .vitrine-stage { padding-top: 0; }
+  .vitrine-slide { padding: 1.3rem; gap: 1rem; min-height: 0; }
+  .vitrine-slide .slide-img { height: 180px; }
+  .vitrine-slide h3, .vitrine-slide.campanha h3 { font-size: 1.45rem; }
+  .vitrine-slide .btn { width: 100%; min-height: 50px; }
+  .preco { font-size: 1.7rem; }
+
+  /* --- filtros em linha rolável, sem empilhar 3 fileiras --- */
+  .filtros {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 1.6rem -4% 1.2rem;
+    padding: 0 4% 0.2rem;
+  }
+  .filtros::-webkit-scrollbar { display: none; }
+  .filtro-chip { flex: 0 0 auto; padding: 0.7rem 1.1rem; font-size: 0.95rem; min-height: 44px; }
+
+  /* --- produtos e categorias: 1 coluna, sem aperto --- */
+  .grade-produtos { grid-template-columns: 1fr; gap: 1rem; }
+  .produto-card .foto { height: 170px; }
+  .produto-card .corpo { padding: 1.1rem; }
+  .produto-card .btn { min-height: 50px; }
+  .grade-categorias { grid-template-columns: 1fr; gap: 0.8rem; }
+  .categoria-card { padding: 1.2rem; }
+
+  /* --- encomendas / assistência --- */
+  .painel { padding: 1.4rem 1.2rem; }
+  .painel h2 { font-size: 1.3rem; }
+  .painel .btn { min-height: 52px; width: 100%; }
+  .painel input[type="text"] { font-size: 1rem; padding: 0.9rem 1rem; } /* 1rem evita o zoom automático do iOS */
+
+  /* --- FAQ --- */
+  .faq-item summary { font-size: 0.98rem; padding: 1rem 1.1rem; }
+  .faq-item p { padding: 0 1.1rem 1.1rem; font-size: 0.93rem; }
+
+  /* --- rodapé + botão flutuante --- */
+  .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .site-footer { padding: 2.2rem 0 5.5rem; } /* respiro para o flutuante não cobrir o texto */
   .whats-float span { display: none; }
-  .whats-float { padding: 0.9rem; }
-  .filtro-chip { padding: 0.7rem 1.05rem; font-size: 0.95rem; }
-  .vitrine-slide { padding: 1.4rem; }
+  .whats-float { right: 0.9rem; bottom: 0.9rem; padding: 0.95rem; border-radius: 50%; }
+  .whats-float svg { width: 28px; height: 28px; }
+
+  /* --- sem overflow horizontal --- */
+  html, body { overflow-x: hidden; }
+  .container { width: min(1180px, calc(100% - 2rem)); }
 }
 
 /* ---------- movimento reduzido ---------- */

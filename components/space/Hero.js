@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { loja, whatsappUrl, MSG_GENERICA, imagemTerra } from "@/lib/data";
 
 // Hero #topo: órbita interativa que inclina em 3D com o mouse
-// (perspective 900px, até ±10° rotateX/Y), parallax nos elementos
-// e subida leve da órbita ao rolar. Marca d'água única "SPACE SHOP".
+// (perspective 900px, até ±20° rotateX/Y), parallax nos elementos
+// e subida leve da órbita ao rolar. A LOGO FICA FORA do .orbit-tilt:
+// o tilt inclina só a órbita/planetas — a logo nunca gira nem inclina.
+// Marca d'água única "SPACE SHOP" (só no PC; some no celular).
 export default function Hero() {
   const sectionRef = useRef(null);
   const tiltRef = useRef(null);
@@ -37,6 +39,9 @@ export default function Hero() {
     const tilt = tiltRef.current;
     const section = sectionRef.current;
     if (!tilt || !section) return;
+    // Sem tilt em telas de toque: no celular não há mouse e a órbita
+    // nem aparece (some no mobile) — a logo fica reta de qualquer jeito.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = section.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -78,6 +83,23 @@ export default function Hero() {
             </a>
             <a className="btn btn-ghost" href="#vitrine">Ver a vitrine</a>
           </div>
+
+          {/* Só no celular: endereço e horários logo no começo, sem
+              precisar rolar até o rodapé. Escondido no PC. */}
+          <div className="hero-visita">
+            <h2>Visite a loja</h2>
+            <p><strong>{loja.endereco}</strong></p>
+            <p>{loja.horarioSemana} · {loja.horarioSabado}</p>
+            <div className="hero-visita-botoes">
+              <a className="btn btn-whats" href={whatsappUrl(MSG_GENERICA)} target="_blank" rel="noreferrer">
+                Chamar no WhatsApp
+              </a>
+              <a className="btn btn-ghost" href={loja.mapsUrl} target="_blank" rel="noreferrer">
+                Como chegar
+              </a>
+            </div>
+          </div>
+
           <div className="hero-stats">
             <div className="stat">
               <b><span className="star">★</span> {loja.avaliacao}</b>
@@ -100,7 +122,7 @@ export default function Hero() {
         </div>
 
         <div className="orbit-stage">
-          <div ref={orbitWrapRef} style={{ transform: `translateY(${scrollLift}px)`, transition: "transform 0.2s ease-out" }}>
+          <div ref={orbitWrapRef} className="orbit-wrap" style={{ transform: `translateY(${scrollLift}px)`, transition: "transform 0.2s ease-out" }}>
             <div className="orbit-tilt" ref={tiltRef}>
               <div className="orbit-ring" />
               <div className="orbit-ring ring-2" />
@@ -112,7 +134,6 @@ export default function Hero() {
                 <span className="orbit-planet p2" />
                 <span className="orbit-planet p3" />
               </div>
-              <img className="orbit-logo" src="/logo/logo.png" alt="Logo Space Shop" width="74" height="74" />
               <span className="orbit-tag t1">PLAYER 1 · ITAPEVA</span>
               <span className="orbit-tag t2">ÓRBITA GEEK</span>
               <span className="orbit-tag t3">-24.09 · -49.02</span>
@@ -124,6 +145,10 @@ export default function Hero() {
                 height="255"
               />
             </div>
+            {/* Logo FORA do .orbit-tilt: o tilt 3D gira a órbita, mas a
+                logo fica reta e legível. O wrap só translada (sem
+                rotação), então a logo acompanha a órbita sem entortar. */}
+            <img className="orbit-logo" src="/logo/logo.png" alt="Logo Space Shop" width="74" height="74" />
           </div>
         </div>
       </div>

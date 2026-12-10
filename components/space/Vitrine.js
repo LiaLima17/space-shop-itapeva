@@ -22,6 +22,8 @@ export default function Vitrine() {
 
   useEffect(() => {
     const t = setInterval(() => {
+      // No celular não há autoplay: o usuário passa com o dedo.
+      if (window.innerWidth <= 680) return;
       if (pausedRef.current || document.hidden) return;
       irPara(slideRef.current + 1);
     }, 5200);
